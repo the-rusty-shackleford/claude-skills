@@ -85,14 +85,17 @@ for c in \
   "python3 -c \"open('a.py','w').write('x')\"" \
   'node -e "require(\"fs\").writeFileSync(\"a.js\", \"\")"' \
   'Set-Content -Path a.txt -Value hi' \
-  'Remove-Item a.txt'
+  'Remove-Item a.txt' \
+  "apply_patch <<'EOF'"
 do bash_cmd block "$c"; done
 
-# File-writing tools: blocked, except Claude Code's own files under ~/.claude/.
+# File-writing tools (Claude Code and Codex): blocked, except Claude Code's own
+# files under ~/.claude/.
 check block block-edits.sh '{"tool_name":"Write","tool_input":{"file_path":"/repo/src/app.py","content":"x"}}' "Write to project"
 check block block-edits.sh '{"tool_name":"Edit","tool_input":{"file_path":"/repo/a.ts","old_string":"a","new_string":"b"}}' "Edit project file"
 check block block-edits.sh '{"tool_name":"NotebookEdit","tool_input":{"notebook_path":"/repo/n.ipynb"}}' "NotebookEdit"
 check block block-edits.sh '{"tool_name":"mcp__github__create_or_update_file","tool_input":{"path":"a.py"}}' "MCP file write"
+check block block-edits.sh '{"tool_name":"apply_patch","tool_input":{"command":"*** Begin Patch\n*** Update File: a.py\n@@\n-x\n+y\n*** End Patch"}}' "Codex apply_patch"
 check allow block-edits.sh "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$HOME/.claude/plans/plan.md\"}}" "Write plan file"
 check block block-edits.sh "{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"$HOME/.claude/../repo/a.py\"}}" "path escape via .."
 

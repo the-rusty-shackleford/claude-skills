@@ -5,14 +5,14 @@
     "url": "https://github.com/the-rusty-shackleford"
   },
   "metadata": {
-    "description": "Claude Code plugins and skills by the-rusty-shackleford."
+    "description": "Skills and plugins for Claude Code and OpenAI Codex by the-rusty-shackleford."
   },
   "plugins": [
     {
       "name": "navigator",
       "source": "./navigator",
-      "description": "Rubber duck on steroids. Claude becomes a Socratic pair-programming navigator that never writes your code.",
-      "version": "0.1.0",
+      "description": "Rubber duck on steroids. Your coding agent becomes a Socratic pair-programming navigator that never writes your code.",
+      "version": "0.2.0",
       "category": "learning"
     }
   ]

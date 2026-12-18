@@ -25,8 +25,8 @@ print(d if isinstance(d, str) else "")
   printf '%s' "$input"
 }
 
-# Block the tool call: exit code 2 tells Claude Code to stop it and show
-# the message (stderr) to Claude.
+# Block the tool call: exit code 2 tells the host (Claude Code or Codex) to
+# stop it and show the message (stderr) to the model.
 block() {
   printf '%s\n' "$1" >&2
   exit 2

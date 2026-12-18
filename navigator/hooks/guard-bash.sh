@@ -20,7 +20,7 @@ deny() {
   block "Navigator mode: blocked a shell command that would change files or project state ($1).
 Read-only commands are fine: tests, linters, grep, git log/diff/show, running the program.
 Leave edits, installs and git changes to the user. Tell them what you'd check or change and why.
-(To switch navigator mode off, the user disables the plugin: /plugin disable navigator)"
+(Only the user can switch navigator mode off, by disabling the navigator plugin.)"
 }
 
 matches() { printf '%s' "$cmd" | grep -Eq -- "$1"; }
@@ -38,7 +38,7 @@ stripped="$(printf '%s' "$cmd" | sed -E \
 printf '%s' "$stripped" | grep -q '>' && deny "output redirection"
 
 matches "${S}tee${E}" && deny "tee"
-matches "${S}(rm|rmdir|mv|cp|touch|truncate|mkdir|ln|chmod|chown|dd|unlink|shred|patch)${E}" && deny "file operation"
+matches "${S}(rm|rmdir|mv|cp|touch|truncate|mkdir|ln|chmod|chown|dd|unlink|shred|patch|apply_patch)${E}" && deny "file operation"
 matches "(-delete${E}|-exec[[:space:]]+(rm|mv|cp|sed)${E}|xargs[[:space:]]+(-[^[:space:]]+[[:space:]]+)*(rm|mv|cp|sed)${E})" && deny "bulk file operation"
 
 # Git commands that change the working tree, index, history or remote.

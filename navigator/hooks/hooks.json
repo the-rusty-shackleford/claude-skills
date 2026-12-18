@@ -1,5 +1,5 @@
 {
-  "description": "Navigator mode: keeps Claude from writing or editing code, and reminds it of the navigator role every session and every prompt.",
+  "description": "Navigator mode: keeps the agent from writing or editing code, and reminds it of the navigator role every session and every prompt.",
   "hooks": {
     "SessionStart": [
       {

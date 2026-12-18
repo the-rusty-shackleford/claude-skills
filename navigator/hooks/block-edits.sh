@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# PreToolUse hook for file-writing tools (Write, Edit, NotebookEdit, and
-# common MCP file tools). Navigator never writes the user's files.
+# PreToolUse hook for file-writing tools: Write, Edit and NotebookEdit in
+# Claude Code, apply_patch in Codex (matched via its Write/Edit aliases), and
+# common MCP file tools. Navigator never writes the user's files.
 #
 # One exception: Claude Code's own files under ~/.claude/ (plans, memory),
 # which aren't the user's code.
@@ -20,4 +21,4 @@ fi
 
 block "Navigator mode: you don't write or edit the user's files. They're the driver.
 Describe the change in words, point at the file and line, or ask a question that leads them to it.
-(To switch navigator mode off, the user disables the plugin: /plugin disable navigator)"
+(Only the user can switch navigator mode off, by disabling the navigator plugin.)"

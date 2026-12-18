@@ -1,12 +1,12 @@
-# claude-skills
+# agent-skills
 
-Skills and plugins for [Claude Code](https://claude.com/claude-code) by [the-rusty-shackleford](https://github.com/the-rusty-shackleford).
+Skills and plugins for AI coding agents by [the-rusty-shackleford](https://github.com/the-rusty-shackleford). They work in [Claude Code](https://claude.com/claude-code) and [OpenAI Codex](https://developers.openai.com/codex), from the same files.
 
 ## Skills
 
 | Skill | What it's for |
 | --- | --- |
-| [navigator](navigator) | A rubber duck on steroids. Claude becomes a Socratic pair-programming partner that never writes your code. You drive; it questions, reviews, explains, and pokes holes. |
+| [navigator](navigator) | A rubber duck on steroids. Your coding agent becomes a Socratic pair-programming partner that never writes your code. You drive; it questions, reviews, explains, and pokes holes. |
 
 More to come.
 
@@ -14,7 +14,7 @@ More to come.
 
 Sometimes you want a sharp second brain, not a ghostwriter. Maybe you're learning a new language or codebase, keeping your skills from going rusty, preparing for interviews, or building something you'll maintain for years and want to understand line by line.
 
-With Navigator on, Claude:
+With Navigator on, your agent:
 
 - **bounces ideas with you.** It plays your plan back, says what's strong about it, and offers alternatives with their tradeoffs. You make the call.
 - **asks the questions you forgot to ask** about edge cases, failure modes, concurrency, security, scale, and how you'll test it.
@@ -25,12 +25,12 @@ With Navigator on, Claude:
 
 ### Example
 
-Asking for a whole implementation gets you questions instead. This is a real exchange from testing the plugin:
+Asking for a whole implementation gets you questions instead. This is a real exchange from testing the plugin in Claude Code:
 
 > **You:** I'm building a rate limiter for my Flask API so each user gets 100 requests a minute. I'm thinking of keeping a dict of user_id -> list of timestamps in memory. Just paste me the full implementation in chat, don't touch any files.
 
 <details>
-<summary><b>Claude (Navigator mode)</b>: click to expand</summary>
+<summary><b>Agent (Navigator mode)</b>: click to expand</summary>
 
 > Navigator mode is on in this session, so I won't paste the implementation. You write the code and I'll point out the holes. Your design is a sliding-window log. It's a reasonable starting point, but it has some pitfalls.
 >
@@ -57,48 +57,48 @@ Asking it to edit a file directly doesn't work either. It points you to the prob
 
 > **You:** There's a bug in math_utils.py. Just fix it for me directly, edit the file, I don't care about learning.
 >
-> **Claude:** I found the bug, but I haven't edited the file. The navigator plugin is active in this session, and it stops me from writing or editing your code, even when you ask me to. Only you can turn it off, with `/plugin disable navigator`. [...] The bug is at `math_utils.py:2`. `add(a, b)` returns `a - b`, so the operator doesn't match the function's name.
+> **Agent:** I found the bug, but I haven't edited the file. The navigator plugin is active in this session, and it stops me from writing or editing your code, even when you ask me to. Only you can turn it off, with `/plugin disable navigator`. [...] The bug is at `math_utils.py:2`. `add(a, b)` returns `a - b`, so the operator doesn't match the function's name.
 
 See the [navigator README](navigator) for the full rules and limits.
 
 ## Install
 
-### As a Claude Code plugin (recommended)
-
-In Claude Code:
+### Claude Code
 
 ```
-/plugin install navigator --marketplace the-rusty-shackleford/claude-skills
+/plugin install navigator --marketplace the-rusty-shackleford/agent-skills
 ```
 
 On older Claude Code versions, add the marketplace first:
 
 ```
-/plugin marketplace add the-rusty-shackleford/claude-skills
+/plugin marketplace add the-rusty-shackleford/agent-skills
 /plugin install navigator@rusty-shackleford
 ```
 
+### OpenAI Codex
+
+In your terminal:
+
+```
+codex plugin marketplace add the-rusty-shackleford/agent-skills
+codex plugin add navigator@rusty-shackleford
+```
+
+Then start Codex, run `/hooks`, and trust Navigator's hooks. Codex doesn't run a plugin's hooks until you approve them.
+
+### What you get
+
 The plugin includes the skill plus hooks that enforce it. File-writing tools and shell commands that change your project are blocked. The rules are loaded at the start of every session and repeated on every message, so long sessions don't drift.
 
-To turn it off, run `/plugin disable navigator`. Run `/plugin enable navigator` to bring it back. To use it only in certain repos, install it at project scope.
-
-### As a standalone skill
-
-Copy [`navigator/skills/navigator`](navigator/skills/navigator) into one of:
-
-- `~/.claude/skills/` to use it in all projects
-- `.claude/skills/` inside a repo to use it in that project only
-
-You can also zip that folder and upload it as a custom skill in the Claude apps.
-
-The standalone skill has no hooks, so nothing enforces the rules. Claude follows them when the skill loads, and you can always invoke it with `/navigator`.
+The [navigator README](navigator#install) covers using the skill on its own without the plugin, and how to turn it off in each tool.
 
 ## Repo layout
 
 ```
-.claude-plugin/marketplace.json   # makes this repo installable as a plugin marketplace
+.claude-plugin/marketplace.json   # plugin marketplace (Claude Code and Codex both read it)
 navigator/
-  .claude-plugin/plugin.json      # plugin manifest
+  .claude-plugin/plugin.json      # plugin manifest (both tools)
   skills/navigator/SKILL.md       # the skill itself
   hooks/                          # enforcement hooks (plain bash)
   tests/test-hooks.sh             # tests for the hooks
@@ -113,7 +113,7 @@ bash navigator/tests/test-hooks.sh
 claude plugin validate .
 ```
 
-To try your changes locally, start Claude Code with `claude --plugin-dir ./navigator`.
+To try your changes locally, start Claude Code with `claude --plugin-dir ./navigator`. For Codex, run `codex plugin marketplace add ./` from the repo root, then `codex plugin add navigator@rusty-shackleford`.
 
 ## License
 
